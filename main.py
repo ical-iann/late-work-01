@@ -1,19 +1,22 @@
 """Write the one-line late-to-work excuse to /output/entry.txt."""
 
-import os
+from pathlib import Path
 
 LINE = (
     "Sorry I'm late: my landlord changed my lock, left the new key "
     "inside, and texted me a photo of it for motivation."
 )
 
+OUTPUT_PATH = Path("/output/entry.txt")
+
 
 def main() -> None:
-    # Gate: one line of 1-140 characters.
-    assert "\n" not in LINE and 1 <= len(LINE) + 1 <= 140
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    # Gate: exactly one line of 1-140 characters, newline included.
+    entry = LINE + "\n"
+    assert LINE.strip() == LINE and "\n" not in LINE
+    assert 1 <= len(entry) <= 140, f"entry is {len(entry)} characters"
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(entry, encoding="utf-8")
 
 
 if __name__ == "__main__":
